@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Package Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #tracker { margin-top: 20px; }
+        .status { padding: 10px; border: 1px solid #ccc; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Package Tracking Website</h1>
+    <p>Enter a tracking number to check status:</p>
+    <input type="text" id="trackingNumber" placeholder="e.g., 123456789">
+    <button onclick="trackPackage()">Track</button>
+    
+    <div id="tracker"></div>
+
+    <script>
+        // Simple tracking simulation (hardcoded statuses)
+        const statuses = {
+            "123456789": [
+                { date: "2023-10-01", status: "Package received at warehouse" },
+                { date: "2023-10-02", status: "In transit" },
+                { date: "2023-10-03", status: "Out for delivery" },
+                { date: "2023-10-04", status: "Delivered" }
+            ],
+            "987654321": [
+                { date: "2023-10-01", status: "Package shipped" },
+                { date: "2023-10-02", status: "Delayed due to weather" }
+            ]
+        };
+
+        function trackPackage() {
+            const num = document.getElementById('trackingNumber').value;
+            const trackerDiv = document.getElementById('tracker');
+            trackerDiv.innerHTML = ''; // Clear previous
+
+            if (statuses[num]) {
+                statuses[num].forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'status';
+                    div.innerHTML = `<strong>${item.date}:</strong> ${item.status}`;
+                    trackerDiv.appendChild(div);
+                });
+            } else {
+                trackerDiv.innerHTML = '<p>No tracking information found for that number.</p>';
+            }
+
+            // Optional: Log visitor data (for demo; in real use, send to server)
+            console.log(`Tracked: ${num} from IP: ${getIP()}`); // Note: getIP() is placeholder
+        }
+
+        // Placeholder for getting IP (in real app, use a service or backend)
+        function getIP() {
+            return "Demo IP"; // Replace with actual API call, e.g., fetch('https://api.ipify.org?format=json')
+        }
+    </script>
+</body>
+</html>
